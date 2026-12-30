@@ -6,11 +6,16 @@ https://www.newbreedsoftware.com/defendguin/
 
 Version 0.0.14
 
-December 20, 2026
+December 30, 2026
 
 
-TO DO
------
+TO DO - ASAP
+------------
+  * Port to SDL3, SDL_image 3, and SDL_mixer 3
+  * Add "release" target to Makefile
+
+TO DO - NICE TO HAVE
+--------------------
   * Port to SDL3, SDL_image 3, and SDL_mixer 3
   * Allow alternate configs for player 1 and player 2 joysticks.
   * Allow joystick config to be provided on the command-line.
