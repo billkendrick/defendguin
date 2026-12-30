@@ -1,0 +1,15 @@
+TODO for Defendguin
+
+by Bill Kendrick
+bill@newbreedsoftware.com
+http://www.newbreedsoftware.com/defendguin/
+
+Version 0.0.10
+
+July 28, 2002
+
+
+TO DO
+-----
+  * Save last score to .defendguinrc
+  * Record high score
