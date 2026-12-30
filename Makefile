@@ -4,18 +4,18 @@
 # bill@newbreedsoftware.com
 # http://www.newbreedsoftware.com/defendguin/
 
-# November 6, 1999 - January 29, 2006
+# November 6, 1999 - May 25, 2020
 
 
 # User-definable stuff:
 
-CFLAGS=-Wall -O2
-#DATA_PREFIX=$(PWD)/data/
+CC=gcc
 PREFIX=/usr/local
 MAN_PREFIX=$(PREFIX)
 BIN_PREFIX=$(PREFIX)/bin
 DATA_PREFIX=$(PREFIX)/share/defendguin/
 JOY=YES
+EXTRA_LIBS= # override, e.g., with "-lbe" for Haiku
 
 
 # Other definitions:
@@ -31,11 +31,14 @@ SDL_LIB=$(SDL_LDFLAGS) $(MIXER)
 
 # Make commands:
 
+.PHONY: all
 all:	defendguin
 
+.PHONY: nosound
 nosound:
 	make defendguin MIXER= NOSOUNDFLAG=NOSOUND
 
+.PHONY: install
 install:	defendguin
 	install -d $(DATA_PREFIX)
 	cp -R data/* $(DATA_PREFIX)
@@ -46,11 +49,13 @@ install:	defendguin
 	cp src/defendguin.6 $(MAN_PREFIX)/man/man6/
 	chmod a+rx,g-w,o-w $(MAN_PREFIX)/man/man6/defendguin.6
 
+.PHONY: uninstall
 uninstall:
 	-rm -r $(DATA_PREFIX)
 	-rm $(PREFIX)/bin/defendguin
 	-rm $(PREFIX)/man/man6/defendguin.6
 
+.PHONY: clean
 clean:
 	-rm defendguin
 	-rm obj/*.o
@@ -58,12 +63,18 @@ clean:
 
 # Main executable:
 
-defendguin:	obj/defendguin.o
-	$(CC) $(CFLAGS) obj/defendguin.o -o defendguin $(SDL_LIB) -lm
+defendguin:	obj/defendguin.o obj/pixels.o
+	$(CC) $(CFLAGS) obj/defendguin.o obj/pixels.o -o defendguin $(SDL_LIB) -lm $(EXTRA_LIBS)
 
 
 # Main object:
 
-obj/defendguin.o:	src/defendguin.c
-	$(CC) $(CFLAGS)	src/defendguin.c -c -o obj/defendguin.o
+obj/defendguin.o:	src/defendguin.c src/pixels.h
+	$(CC) $(CFLAGS)	src/defendguin.c -c -o obj/defendguin.o $(EXTRA_LIBS)
+
+# Other objects:
+
+obj/pixels.o:	src/pixels.c src/pixels.h
+	$(CC) $(CFLAGS)	src/pixels.c -c -o obj/pixels.o $(EXTRA_LIBS)
+
 
