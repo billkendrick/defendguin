@@ -6,9 +6,9 @@
 
 # by Bill Kendrick
 # bill@newbreedsoftware.com
-# http://www.newbreedsoftware.com/bill/
+# https://www.newbreedsoftware.com/defendguin/
 
-# May 14, 2000 - June 28, 2023
+# May 14, 2000 - December 30, 2026
 
 
 VIEW_ARGS="+D +W32 +H32"

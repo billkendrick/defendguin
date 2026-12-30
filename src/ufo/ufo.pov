@@ -3,9 +3,10 @@
 
   By Bill Kendrick
   bill@newbreedsoftware.com
-  http://www.newbreedsoftware.com/bill/
+  https://www.newbreedsoftware.com/defendguin
 
   May 14, 2000 - May 15, 2000
+  Updated credits 2026-12-30
 */
 
 #declare SPIN = clock;

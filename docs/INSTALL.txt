@@ -2,11 +2,11 @@ INSTALL for Defendguin
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com/defendguin/
+https://www.newbreedsoftware.com/defendguin/
 
-Version 0.0.13
+Version 0.0.14
 
-May 26, 2020
+December 30, 2026
 
 
 REQUIREMENTS
@@ -22,7 +22,7 @@ REQUIREMENTS
   You will need the "SDL_mixer" library compiled and installed.
 
   You can download the SDL and SDL_mixer libraries at:
-    http://www.libsdl.org/
+    https://www.libsdl.org/
 
 
 INSTALLING

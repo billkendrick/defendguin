@@ -2,11 +2,17 @@ CHANGES.txt for Defendguin
 
 by Bill Kendrick
 bill@newbreedsoftware.com
-http://www.newbreedsoftware.com/defendguin/
+https://www.newbreedsoftware.com/defendguin/
 
-Version 0.0.13
+Version 0.0.14
 
-June 28, 2023
+December 30, 2026
+
+CHANGES SINCE 0.0.13 (2023-06-28)
+---------------------------------
+  Code:
+    * Added `indent.sh` script to run `indent` in a consistent way.  Ran it.
+
 
 CHANGES SINCE 0.0.12
 --------------------

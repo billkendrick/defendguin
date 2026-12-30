@@ -5,7 +5,7 @@
 
 # Bill Kendrick
 # bill@newbreedsoftware.com
-# http://www.newbreedsoftware.com/
+# https://www.newbreedsoftware.com/
 
 for i in `ls *.ppm`; do
   o=`basename $i .ppm`.bmp

@@ -1,12 +1,12 @@
 /*
   pixels.h
 
-  For Tux Paint
+  Originally from Tux Paint
   Pixel read/write functions
 
   Copyright (c) 2002-2006 by Bill Kendrick and others
   bill@newbreedsoftware.com
-  http://www.newbreedsoftware.com/tuxpaint/
+  https://www.newbreedsoftware.com/
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@
   (See COPYING.txt)
 
   June 14, 2002 - February 17, 2006
-  $Id$
+  Updated credits 2026-12-30
 */
 
 #ifndef PIXELS_H
@@ -32,7 +32,7 @@
 
 #include "SDL.h"
 
-extern void (*putpixels[]) (SDL_Surface *, int, int, Uint32);
+extern void (*putpixels[])(SDL_Surface *, int, int, Uint32);
 extern Uint32(*getpixels[]) (SDL_Surface *, int, int);
 
 #endif
