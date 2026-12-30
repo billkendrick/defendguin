@@ -4,9 +4,43 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/defendguin/
 
-Version 0.0.10
+Version 0.0.11
 
-July 27, 2002
+January 29, 2006
+
+CHANGES SINCE 0.0.10
+--------------------
+  Packaging
+    * Placed documentation into "docs/" subfolder in source tarball release.
+    * Placed sourcefiles into "src/" subfolder in source tarball release.
+
+  Graphics
+    * Converted all BMPs to indexed (256 colors or less), reducing image files
+      by 1MB and removing white artifacts seen on 24bpp and 32bpp displays.
+      (Some color key colors were off, thanks to a Gimp bug.)
+
+    * Made some unloadable BMPs loadable again.  (Opened in Kuickshow,
+      saved as PNG, and then converted back to BMP using Gimp.)
+
+  Interface
+    * Added configuration for joystick buttons and axes to Options screen.
+      (Values stored in config file (e.g., ~/.defendguinrc))
+
+    * Now keeps track of your highest score.
+
+    * Displays labels ("Player 1" and "Player 2") above score/levels on
+      main menu.
+
+    * Displays highest score on main menu.
+
+    * Does not display Player 2 stats on main menu after a 1-player game.
+
+  Internal
+    * Last scores and levels and high score are saved-to and
+      loaded-from ~/.defendguinrc
+
+  Enemies
+    * Points awarded for shooting boss.  Large bonus awarded for beating game.
 
 
 CHANGES SINCE 0.0.9

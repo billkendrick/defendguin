@@ -5,13 +5,13 @@
   bill@newbreedsoftware.com
   http://www.newbreedsoftware.com/defendguin/
   
-  November 6, 1999 - July 28, 2002
+  November 6, 1999 - January 29, 2006
 */
 
 
-#define VERSION "0.0.10"
+#define VERSION "0.0.11"
 #define SLOWDOWN 1
-/* #define SHOW_FPS */
+//#define SHOW_FPS
 #define STARTING_LEVEL 1
 
 
@@ -501,14 +501,6 @@ const int title_option_images[NUM_TITLE_OPTIONS] = {
 
 /* Joystick defaults: */
 
-#ifdef JOY_YES
-#define JOY_A 0
-#define JOY_B 1
-#define JOY_X 0
-#define JOY_Y 1
-#endif /* #ifdef JOY_YES */
-
-
 /* Typedefs: */
 
 typedef struct alien_type {
@@ -565,7 +557,8 @@ Uint32 score[2];
 int player;
 int dontblockchan[4];
 float my_cos[32];
-int highscore, num_players, vol_effects, vol_music;
+int highscore, num_players, vol_effects, vol_music,
+  joy_x, joy_y, joy_fire, joy_bomb;
 int mesg_img, mesg_timer, flash, flash_colors, oneup_effect,
   oneup_effect_counter;
 int use_fullscreen, use_sound, use_joystick, num_joysticks;
@@ -588,9 +581,7 @@ Mix_Music * title_music, * last_music, * win_music;
 Mix_Music * game_musics[NUM_GAME_MUSICS];
 #endif /* #ifndef NOSOUND */
 
-#ifdef JOY_YES
 SDL_Joystick *js;
-#endif /* #ifdef JOY_YES */
 
 
 /* Local function prototypes: */
@@ -640,7 +631,18 @@ int main(int argc, char * argv[])
   
   use_fullscreen = 0;
   use_sound = 1;
-
+  joy_fire = 0;
+  joy_bomb = 1;
+  joy_x = 0;
+  joy_y = 1;
+  highscore = 12000;
+  
+  for (i = 0; i < 2; i++)
+    {
+      score[i] = -1;
+      level[i] = -1;
+    }
+  
   load_options();
   
   for (i = 1; i < argc; i++)
@@ -662,7 +664,7 @@ int main(int argc, char * argv[])
 	  printf("\nDefendguin " VERSION "\n"
 		 "\n"
 		 "by Bill Kendrick <bill@newbreedsoftware.com>\n"
-		 "(c) 2002 New Breed Software\n"
+		 "(c) 2002-2006 New Breed Software\n"
 		 "\n"
 		 "This program is free software; you can redistribute it\n"
 		 "and/or modify it under the terms of the GNU General Public\n"
@@ -706,6 +708,12 @@ int main(int argc, char * argv[])
 	  
 	  exit(0);
 	}
+      else if (strcmp(argv[i], "--version") == 0 ||
+	       strcmp(argv[i], "-v") == 0)
+	{
+	  printf("Defendguin " VERSION "\n");
+	  exit(0);
+	}
       else if (strcmp(argv[i], "--usage") == 0 ||
 	       strcmp(argv[i], "-u") == 0)
 	{
@@ -720,12 +728,6 @@ int main(int argc, char * argv[])
   
   setup();
   quit = 0;
-  
-  for (i = 0; i < 2; i++)
-    {
-      score[i] = -1;
-      level[i] = -1;
-    }
   
   
   /* MAIN INTERFACE LOOP! */
@@ -835,6 +837,11 @@ int game(int mode)
       level_beat[i] = 0;
     }
   
+  if (num_players == 1)
+  {
+    level[1] = -1;
+    score[1] = -1;
+  }
   
   /* Create stars: */
   
@@ -1009,12 +1016,11 @@ int game(int mode)
 	      else if (key == SDLK_1)
 		thrust_down = 0;
 	    }
-#ifdef JOY_YES
 	  else if (event.type == SDL_JOYAXISMOTION &&
 		   (num_joysticks < 2 || event.jaxis.which == player))
 	    {
 	      /* Joystick event: */
-	      if (event.jaxis.axis == JOY_X)
+	      if (event.jaxis.axis == joy_x)
 		{
 		  /* Left/right motion */
 
@@ -1053,7 +1059,7 @@ int game(int mode)
 		  else
 		    right_down = 0;
 		}
-	      else if (event.jaxis.axis == JOY_Y)
+	      else if (event.jaxis.axis == joy_y)
 		{
 		  /* Up/down motion: */
 		  
@@ -1071,7 +1077,7 @@ int game(int mode)
 	  else if (event.type == SDL_JOYBUTTONDOWN &&
 		   (num_joysticks < 2 || event.jbutton.which == player))
 	    {
-	      if (event.jbutton.button == JOY_B &&
+	      if (event.jbutton.button == joy_fire &&
 		  dying[player] == 0 &&
 		  dancing[player] == 0)
 		{
@@ -1083,7 +1089,7 @@ int game(int mode)
 		  
 		  playsound(SND_LASER, 1, 0);
 		}
-	      else if (event.jbutton.button == JOY_A &&
+	      else if (event.jbutton.button == joy_bomb &&
 		       dying[player] == 0 &&
 		       dancing[player] == 0)
 		{
@@ -1092,7 +1098,6 @@ int game(int mode)
 		  smartbomb();
 		}
 	    }
-#endif /* #ifdef JOY_YES */
 	  else if (event.type == SDL_QUIT)
 	    {
 	      quit = 1; 
@@ -3752,6 +3757,19 @@ int option_screen(void)
   write_text(14, 15, "CONFIG_MUSIC_VOLUME =");
   write_num(38, 15, vol_music);
 
+  write_text(14, 16, "CONFIG_JOY_FIRE =");
+  write_num(38, 16, joy_fire);
+
+  write_text(14, 17, "CONFIG_JOY_BOMB =");
+  write_num(38, 17, joy_bomb);
+
+  write_text(14, 18, "CONFIG_JOY_X_AXIS =");
+  write_num(38, 18, joy_x);
+
+  write_text(14, 19, "CONFIG_JOY_Y_AXIS =");
+  write_num(38, 19, joy_y);
+
+
   write_text_inv(14, 23,
 		 "--#--  defendguinrc  Ovwrt --L7--All----------------");
 
@@ -3796,7 +3814,7 @@ int option_screen(void)
 		}
 	      else if (key == SDLK_DOWN)
 		{
-		  if (option_line < 4)
+		  if (option_line < 8)
 		    option_line++;
 		}
 	      else if (key == SDLK_LEFT)
@@ -3818,6 +3836,26 @@ int option_screen(void)
 		      Mix_VolumeMusic(vol_music * (MIX_MAX_VOLUME / 5));
 		    }
 		  }
+		  else if (option_line == 5)
+		  {
+		    if (joy_fire > 0)
+		      joy_fire--;
+		  }
+		  else if (option_line == 6)
+		  {
+		    if (joy_bomb > 0)
+		      joy_bomb--;
+		  }
+		  else if (option_line == 7)
+		  {
+		    if (joy_x > 0)
+		      joy_x--;
+		  }
+		  else if (option_line == 8)
+		  {
+		    if (joy_y > 0)
+		      joy_y--;
+		  }
 	        }
 	      else if (key == SDLK_RIGHT)
 	        {
@@ -3838,19 +3876,37 @@ int option_screen(void)
 		      Mix_VolumeMusic(vol_music * (MIX_MAX_VOLUME / 5));
 		    }
 		  }
+		  else if (option_line == 5)
+		  {
+		    if (joy_fire < 12)
+		      joy_fire++;
+		  }
+		  else if (option_line == 6)
+		  {
+		    if (joy_bomb < 12)
+		      joy_bomb++;
+		  }
+		  else if (option_line == 7)
+		  {
+		    if (joy_x < 12)
+		      joy_x++;
+		  }
+		  else if (option_line == 8)
+		  {
+		    if (joy_y < 12)
+		      joy_y++;
+		  }
 	        }
 	      else if (key == SDLK_SPACE || key == SDLK_RETURN)
 	        {
 		  done = 1;
 		}
 	    }
-#ifdef JOY_YES
 	  else if (event.type == SDL_JOYBUTTONDOWN &&
 		   (num_joysticks < 2 || event.jbutton.which == player))
 	    {
 	      done = 1;
 	    }
-#endif /* #ifdef JOY_YES */
 	  else if (event.type == SDL_QUIT)
 	    {
 	      quit = 1;
@@ -3998,9 +4054,8 @@ int title(void)
 	      else if (key == SDLK_SPACE || key == SDLK_RETURN)
 		done = 1;
 	    }
-#ifdef JOY_YES
 	  else if (event.type == SDL_JOYAXISMOTION &&
-		   event.jaxis.axis == JOY_Y)
+		   event.jaxis.axis == joy_y)
 	    {
 	      if (event.jaxis.value < -256 && old_axis >= -128)
 		{
@@ -4020,7 +4075,6 @@ int title(void)
 	    {
 	      done = 1;
 	    }
-#endif /* #ifdef JOY_YES */
 	  else if (event.type == SDL_QUIT)
 	    {
 	      done = 1;
@@ -4189,14 +4243,19 @@ int title(void)
       
       if (score[0] != -1)
 	{
+	  write_text(0, 45, "PLAYER 1");
 	  write_num(0, 46, level[0]);
 	  write_num(0, 47, score[0]);
 	}
 
+      write_text(35, 45, "HIGH SCORE");
+      write_num(37, 46, highscore);
+
       if (score[1] != -1)
 	{
-	  write_num(70, 46, level[1]);
-	  write_num(70, 47, score[1]);
+	  write_text(72, 45, "PLAYER 2");
+	  write_num(72, 46, level[1]);
+	  write_num(72, 47, score[1]);
 	}
       
       
@@ -4321,10 +4380,8 @@ void setup(void)
 #endif /* #ifndef NOSOUND */
 
 
-  use_joystick = 0;
-  num_joysticks = 0;
-#ifdef JOY_YES
   use_joystick = 1;
+  num_joysticks = 0;
   
   
   /* Init joystick: */
@@ -4391,7 +4448,6 @@ void setup(void)
 	    }
 	}
     }
-#endif /* JOY_YES */
   
   
   /* Set window manager stuff: */
@@ -4632,13 +4688,11 @@ void setup(void)
 	  if (event.type == SDL_KEYDOWN)
 	    done = 1;
 	  
-#ifdef JOY_YES
 	  if (event.type == SDL_JOYBUTTONDOWN &&
 	      (num_joysticks < 2 || event.jbutton.which == player))
 	    {
 	      done = 1;
 	    }
-#endif /* #ifdef JOY_YES */
 	}
       
       
@@ -5279,18 +5333,22 @@ void kill_alien(int i)
 	  playsound(SND_EVILBILL_DIE, 1, 1);
 	  
 	  dancing[player] = 1;
+	  
+	  add_score(50000);
 	}
       else if (aliens[player][i].shields >= 8 && aliens[player][i].shields <= 10)
 	{
 	  /* Shields low: */
 	  
 	  playsound(SND_EVILBILL_LOW, 1, 0);
+	  add_score(100);
 	}
       else
 	{
 	  /* "Ow!" */
 	  
 	  playsound(SND_EVILBILL_HURT, 1, 0);
+	  add_score(100);
 	}
     }
 }
@@ -5385,6 +5443,9 @@ void add_score(int add)
       
       playsound(SND_ONEUP, 1, 1);
     }
+
+  if (score[player] > highscore)
+    highscore = score[player];
 }
 
 
@@ -5480,7 +5541,7 @@ void usage(int err)
   
   fprintf(fi, "\n"
 	  "Usage: defendguin [--disable-sound] [--fullscreen] |\n"
-	  "       [--help | --copying | --usage]\n"
+	  "       [--help | --copying | --usage | --version]\n"
 	  "\n"
 	  "  --disable-sound    Do not play music/sounds.\n"
 	  "                     (Also '--nosound' and '-q')\n"
@@ -5490,6 +5551,7 @@ void usage(int err)
 	  "  --help             Display game help.  (Also '-h')\n"
 	  "  --usage            Display this usage info.  (Also '-u')\n"
 	  "  --copying          Display copying license (GPL)  (Also '-c')\n"
+	  "  --version          Display version (also '-v')\n"
 	  "\n");
   
   exit(err);
@@ -5549,13 +5611,11 @@ void pause_screen(void)
 	  if (event.type == SDL_KEYDOWN)
 	    done = 1;
 	  
-#ifdef JOY_YES
 	  if (event.type == SDL_JOYBUTTONDOWN &&
 	      (num_joysticks < 2 || event.jbutton.which == player))
 	    {
 	      done = 1;
 	    }
-#endif /* #ifdef JOY_YES */
 	}
       
       
@@ -5799,6 +5859,14 @@ int option_value(int opt_line)
     return (vol_effects);
   else if (opt_line == 4)
     return (vol_music);
+  else if (opt_line == 5)
+    return (joy_fire);
+  else if (opt_line == 6)
+    return (joy_bomb);
+  else if (opt_line == 7)
+    return (joy_x);
+  else if (opt_line == 8)
+    return (joy_y);
   else
     return (0);
 }
@@ -5830,13 +5898,27 @@ void load_options(void)
 	      if (strchr(str, '=') != NULL)
 	        {
 	          if (strstr(str, "CONFIG_EFFECTS_VOLUME") != NULL)
-	            {
-		      sscanf(strchr(str, '=') + 1, "%d", &vol_effects);
-	            }
+		    sscanf(strchr(str, '=') + 1, "%d", &vol_effects);
 	          else if (strstr(str, "CONFIG_MUSIC_VOLUME") != NULL)
-	            {
-		      sscanf(strchr(str, '=') + 1, "%d", &vol_music);
-		    }
+		    sscanf(strchr(str, '=') + 1, "%d", &vol_music);
+	          else if (strstr(str, "CONFIG_JOY_FIRE") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &joy_fire);
+	          else if (strstr(str, "CONFIG_JOY_BOMB") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &joy_bomb);
+	          else if (strstr(str, "CONFIG_JOY_X") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &joy_x);
+	          else if (strstr(str, "CONFIG_JOY_Y") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &joy_y);
+	          else if (strstr(str, "SCORE_HIGH") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &highscore);
+	          else if (strstr(str, "SCORE_LAST_1") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &(score[0]));
+	          else if (strstr(str, "SCORE_LAST_2") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &(score[1]));
+	          else if (strstr(str, "LEVEL_LAST_1") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &(level[0]));
+	          else if (strstr(str, "LEVEL_LAST_2") != NULL)
+		    sscanf(strchr(str, '=') + 1, "%d", &(level[1]));
 		}
 	    }
 	  while (!feof(fi));
@@ -5872,8 +5954,18 @@ void save_options(void)
 
       if (fi != NULL)
         {
+	  fprintf(fi, "# Defendguin Options File\n\n");
 	  fprintf(fi, "CONFIG_EFFECTS_VOLUME = %d\n", vol_effects);
 	  fprintf(fi, "CONFIG_MUSIC_VOLUME = %d\n", vol_music);
+	  fprintf(fi, "CONFIG_JOY_FIRE = %d\n", joy_fire);
+	  fprintf(fi, "CONFIG_JOY_BOMB = %d\n", joy_bomb);
+	  fprintf(fi, "CONFIG_JOY_X = %d\n", joy_x);
+	  fprintf(fi, "CONFIG_JOY_Y = %d\n", joy_y);
+	  fprintf(fi, "SCORE_LAST_1 = %d\n", score[0]);
+	  fprintf(fi, "SCORE_LAST_2 = %d\n", score[1]);
+	  fprintf(fi, "LEVEL_LAST_1 = %d\n", level[0]);
+	  fprintf(fi, "LEVEL_LAST_2 = %d\n", level[1]);
+	  fprintf(fi, "SCORE_HIGH = %d\n", highscore);
 
 	  fclose(fi);
         }

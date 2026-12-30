@@ -4,7 +4,7 @@
 # bill@newbreedsoftware.com
 # http://www.newbreedsoftware.com/defendguin/
 
-# November 6, 1999 - January 5, 2002
+# November 6, 1999 - January 29, 2006
 
 
 # User-definable stuff:
@@ -42,7 +42,7 @@ install:	defendguin
 	chmod -R a+rX,g-w,o-w $(DATA_PREFIX)
 	cp defendguin $(BIN_PREFIX)/
 	chmod a+rx,g-w,o-w $(BIN_PREFIX)/defendguin
-	cp defendguin.6 $(MAN_PREFIX)/man/man6/
+	cp src/defendguin.6 $(MAN_PREFIX)/man/man6/
 	chmod a+rx,g-w,o-w $(MAN_PREFIX)/man/man6/defendguin.6
 
 uninstall:
@@ -52,15 +52,17 @@ uninstall:
 
 clean:
 	-rm defendguin
-	-rm *.o
+	-rm obj/*.o
 
 
 # Main executable:
 
-defendguin:	defendguin.o
-	$(CC) $(CFLAGS) defendguin.o -o defendguin $(SDL_LIB) -lm
+defendguin:	obj/defendguin.o
+	$(CC) $(CFLAGS) obj/defendguin.o -o defendguin $(SDL_LIB) -lm
 
 
 # Main object:
 
-defendguin.o:	defendguin.c
+obj/defendguin.o:	src/defendguin.c
+	$(CC) $(CFLAGS)	src/defendguin.c -c -o obj/defendguin.o
+

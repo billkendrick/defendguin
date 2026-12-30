@@ -4,10 +4,10 @@ by Bill Kendrick
 bill@newbreedsoftware.com
 http://www.newbreedsoftware.com/defendguin/
 
-Version 0.0.10
+Version 0.0.11
 
 
-July 28, 2002
+January 29, 2006
 
 
 DESCRIPTION
@@ -28,7 +28,7 @@ STORY
 DOCUMENTATION
 -------------
   Important documentation for "Defendguin" is contained in multiple files.
-  Please see them:
+  You can find them in the "docs" folder/directory.  Please look through them:
 
     AUTHORS.txt    - Credits for who made this game.
     CHANGES.txt    - Changes since the previous versions of "Defendguin."
@@ -91,7 +91,28 @@ TITLE SCREEN
 
 OPTIONS
 -------
-  SORRY!  THE OPTIONS SCREEN IS STILL INCOMPLETE IN THIS RELEASE!
+  The Options screen allows you to control settings in Defendguin.
+  Use the [ UP ARROW ] and [ DOWN ARROW ] keys to select an
+  option and [ LEFT ARROW ] and [ RIGHT ARROW ] to change its value.
+  Press [ ESCAPE ] when you're done to return to the main menu.
+
+  Note: Your settings will be saved in a file called ".defendguinrc" in
+  your home directory.
+  
+  The Options screen lets you change the volume of both sound effects
+  and music in Defendguin, as well as configure a joystick.
+  You can choose which fire button fires lasers, and which fires smart bombs,
+  and pick which axes for X and Y controls of your ship's movement.
+  
+  For example, when using a Sony PlayStation 2 controller via a USB adapter,
+  I chose the following settings:
+
+    Fire - 2  (the "X" button)
+    Bomb - 1  (the "O" button)
+    X axis - 4  (the digital directional pad)
+    Y axis - 5  (the digital directional pad)
+
+  NOTE:  THE OPTIONS SCREEN IS STILL INCOMPLETE IN THIS RELEASE!
 
 
 GAME CONTROLS
@@ -220,7 +241,8 @@ PLAYING THE GAME
   -------
     LASERS
     ------
-      To fire lasers, press the [ SPACE ] key or joystick [ FIREBUTTON B ].
+      To fire lasers, press the [ SPACE ] key or your chosen joystick
+      firebutton.  (See "Options", above.)
 
       Lasers streak across the screen, destroying any aliens (except mines!),
       OR PENGUINOIDS!, in their path.
@@ -230,10 +252,12 @@ PLAYING THE GAME
 
     SMART BOMBS
     -----------
-      When you begin the game, you have three smart bombs.  When you use
-      one (by pressing [ CTRL ], [ SHIFT ] or [ ALT ], or [ FIREBUTTON A ]),
-      the screen flashes and all aliens and alien bullets on the screen will
-      explode.
+      When you begin the game, you have three smart bombs.  To use one,
+      press [ CTRL ], [ SHIFT ] or [ ALT ], or your chosen joystick
+      firebutton (see "Options", above).
+      
+      The screen flashes and all aliens and alien bullets on the screen
+      will explode.
 
       Your ship, as well as penguinoids, are not adversely affected.
 
@@ -290,3 +314,4 @@ THE END!
   at the Linux Game Tome website:
 
     http://www.happypenguin.org/
+

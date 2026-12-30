@@ -4,15 +4,15 @@
 # bill@newbreedsoftware.com
 # http://www.newbreedsoftware.com/defendguin/
 
-# June 6, 2000 - January 5, 2001
+# June 6, 2000 - January 29, 2006
 
 Name: defendguin
 Summary: A bidirectionally scrolling space game based on Defender.
-Version: 0.0.9
+Version: 0.0.11
 Release: 1
 Copyright: GPL
 Group: Games/Arcade
-Source: ftp://ftp.sonic.net/pub/users/nbs/unix/x/defendguin/defendguin-0.0.9.tar.gz
+Source: ftp://ftp.billsgames.com/unix/x/defendguin/defendguin-0.0.11.tar.gz
 URL: http://www.newbreedsoftware.com/defendguin/
 Packager: Bill Kendrick <bill@newbreedsoftware.com>
 
