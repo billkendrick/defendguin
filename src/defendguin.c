@@ -5,11 +5,11 @@
   bill@newbreedsoftware.com
   http://www.newbreedsoftware.com/defendguin/
   
-  November 6, 1999 - January 29, 2006
+  November 6, 1999 - November 5, 2009
 */
 
 
-#define VERSION "0.0.11"
+#define VERSION "0.0.12"
 #define SLOWDOWN 1
 //#define SHOW_FPS
 #define STARTING_LEVEL 1
@@ -5067,7 +5067,7 @@ void playsound(int snd, int chan, int blocking)
       if (chan == -1 || blocking == 1 ||
 	  Mix_Playing(chan) == 0 || dontblockchan[chan] == 0)
 	{
-	  Mix_PlayChannel(chan, sounds[snd], 0);
+	  chan = Mix_PlayChannel(chan, sounds[snd], 0);
 	  dontblockchan[chan] = blocking;
 	}
     }
